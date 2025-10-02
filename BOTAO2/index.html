@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>efeito Shadow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body><div class="container">
+        <h1 class="text">SARAY</h1>
+    </div>
+    <script>
+        const textElement = document.querySelector('.text');
+        
+        document.addEventListener('mousemove', (event) => {
+            const { clientX, clientY } = event;
+            const { innerWidth, innerHeight } = window;
+            const centerX = innerWidth / 2;
+            const centerY = innerHeight / 2;
+            const offsetX = (clientX - centerX) / 10;
+            const offsetY = (clientY - centerY) / 10;
+
+            textElement.style.textShadow = `${5 - offsetX}px ${5 - offsetY}px 0 #4446cc, ${-10 + offsetX}px ${-10 + offsetY}px 0 #41b6e6`;
+        });
+    </script>
+</body>
+</html>
